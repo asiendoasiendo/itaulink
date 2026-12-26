@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta http-equiv="refresh" content="10; url=facturacion.html">
+    <title>Demostración educativa</title>
+
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            padding: 0;
+            background: #fc6202;
+            color: white;
+            font-family: Arial, sans-serif;
+            height: 100vh;
+            height: 100dvh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .container {
+            text-align: center;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+
+        .animacion {
+            position: relative;
+            width: 85px;
+            height: 85px;
+            display: grid;
+            place-items: center;
+        }
+
+        .loader {
+            position: absolute;
+            width: 80px;
+            height: 80px;
+            border: 5px solid rgba(255,255,255,0.25);
+            border-top-color: white;
+            border-radius: 50%;
+            animation: girar 0.8s linear infinite,
+                       ocultar 0.3s 8s forwards;
+        }
+
+        .tick {
+            position: absolute;
+            width: 30px;
+            height: 55px;
+            border-right: 6px solid white;
+            border-bottom: 6px solid white;
+            transform: rotate(45deg) scale(0);
+            opacity: 0;
+            animation: listo 0.4s 8s forwards;
+        }
+
+        .texto {
+            position: relative;
+            display: grid;
+            place-items: center;
+            margin-top: 30px;
+            font-size: 23px;
+            font-weight: bold;
+        }
+
+        .cargando {
+            animation: ocultar 0.3s 8s forwards;
+        }
+
+        .completado {
+            position: absolute;
+            opacity: 0;
+            animation: aparecer 0.4s 8s forwards;
+        }
+
+        .demo {
+            position: fixed;
+            bottom: 25px;
+            font-size: 12px;
+            color: white;
+        }
+
+        @keyframes girar {
+            to {
+                transform: rotate(360deg);
+            }
+        }
+
+        @keyframes ocultar {
+            to {
+                opacity: 0;
+            }
+        }
+
+        @keyframes aparecer {
+            to {
+                opacity: 1;
+            }
+        }
+
+        @keyframes listo {
+            to {
+                opacity: 1;
+                transform: rotate(45deg) scale(1);
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="container">
+
+        <div class="animacion">
+            <div class="loader"></div>
+            <div class="tick"></div>
+        </div>
+
+        <div class="texto">
+            <span class="cargando">Cargando...</span>
+            <span class="completado"></span>
+        </div>
+
+    </div>
+
+    <div class="demo"></div>
+
+</body>
+</html>

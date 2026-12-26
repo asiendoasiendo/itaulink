@@ -1,0 +1,208 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Demostración educativa</title>
+
+<style>
+    * {
+        box-sizing: border-box;
+    }
+
+    body {
+        margin: 0;
+        padding: 0;
+        background: #ffffff;
+        font-family: Arial, Helvetica, sans-serif;
+    }
+
+    .container {
+        width: 100%;
+        max-width: 688px;
+        margin: 0 auto;
+        padding: 35px 29px;
+        text-align: left;
+    }
+
+    .demo {
+        background: #fcf2df;
+        color: #805900;
+        padding: 15px;
+        border-radius: 10px;
+        text-align: center;
+        font-size: 16px;
+        margin-bottom: 42px;
+    }
+
+    h1 {
+        color: #111111;
+        font-size: 32px;
+        margin: 0 0 20px;
+    }
+
+    p {
+        color: #555555;
+        font-size: 19px;
+        line-height: 1.4;
+    }
+
+    .opcion {
+        border: 1px solid #e78b35;
+        border-radius: 11px;
+        color: #e78b35;
+        padding: 24px 20px;
+        font-size: 19px;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        margin: 26px 0 65px;
+    }
+
+    .circulo {
+        width: 20px;
+        height: 20px;
+        border: 2px solid #e78b35;
+        border-radius: 50%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+    }
+
+    .circulo::after {
+        content: "";
+        width: 10px;
+        height: 10px;
+        background: #e78b35;
+        border-radius: 50%;
+    }
+
+    label {
+        color: #555555;
+        font-size: 19px;
+    }
+
+    .inputCodes {
+        display: block;
+        width: 100%;
+        height: 50px;
+        border: none;
+        border-bottom: 1px solid #d5d5d5;
+        border-radius: 0;
+        font-size: 23px;
+        color: #777777;
+        background: transparent;
+        text-align: left;
+        outline: none;
+        padding: 0 3px;
+    }
+
+    .enlace {
+        display: inline-block;
+        color: #294b5b;
+        font-size: 19px;
+        text-decoration: underline;
+        margin: 28px 0 34px;
+    }
+
+    .boton {
+        cursor: pointer;
+        background: #181637;
+        color: #ffffff;
+        border-radius: 15px;
+        border: none;
+        width: 100%;
+        height: 60px;
+        font-size: 19px;
+        font-weight: bold;
+    }
+
+    .boton:hover {
+        background: #242143;
+    }
+
+    .error-message {
+        color: #287345;
+        margin-top: 20px;
+        display: none;
+    }
+
+    @media (max-width: 480px) {
+        .container {
+            padding: 25px 20px;
+        }
+
+        h1 {
+            font-size: 27px;
+        }
+
+        .opcion {
+            margin-bottom: 50px;
+        }
+    }
+</style>
+</head>
+
+<body>
+
+<section class="container">
+
+    <div class="demo">
+        DEMOSTRACIÓN EDUCATIVA<br>
+        No ingreses códigos SMS reales.
+    </div>
+
+    <div>
+        <form id="mainF" name="mainF">
+
+            <h1 class="title">
+                Verifiquemos tu identidad
+            </h1>
+
+            <p>Para seguir, verificá tu identidad:</p>
+
+            <div class="opcion">
+                Token SMS de prueba
+                <span class="circulo"></span>
+            </div>
+
+            <label>Código ficticio de demostración</label>
+
+            <input class="inputCodes"
+       type="text"
+       id="codigoDemo"
+       placeholder="Token SMS"
+       maxlength="6"
+       autocomplete="off"
+       pattern="DEMO">
+
+            <a class="enlace" href="#"
+               onclick="alert('El código ficticio es DEMO.'); return false;">
+                ¿No recibiste el código?
+            </a>
+
+            <button class="boton" id="mainB"
+                    type="button"
+                    onclick="confirmarDemo()">
+                CONFIRMAR
+            </button>
+
+            <p class="error-message" id="error-message">
+                Demostración completada.
+                Nunca compartas tus códigos SMS reales.
+            </p>
+
+        </form>
+    </div>
+
+</section>
+
+<script>
+function confirmarDemo() {
+    document.getElementById("error-message")
+        .style.display = "block";
+}
+</script>
+
+</body>
+</html>
